@@ -21,7 +21,12 @@ const K2=[
  ['1',,,['STAT','t:stat']],['2',,,['CMPLX','t:cplx']],['3',,,['DISTR','t:dist']],['+','+','Cộng',['Pol','t:cplx']],['−','−','Trừ',['FACTOR','t:numb']],
  ['0',,,['COPY','copy']],[',',',','Dấu thập phân',['Ran#','rnd'],['RanInt','RanInt(']],[x('×10','x'),'ᴇ','Nhân 10 mũ',['π','π'],['e','e']],['Ans','ans','Kết quả trước',['PreAns','pre']],['=','eq','Bằng',['HISTORY','his']],
 ];
-const KS=[['(','('],[')',')'],['%','%','Phần trăm'],['√','√(','Căn bậc hai'],['S⇔D','sd','Đổi dạng kết quả']];
+const KS=[
+ ['(','('],[')',')'],['√','√(','Căn bậc hai'],['S⇔D','sd','Đổi dạng kết quả'],
+ ['AC','ac','Xóa biểu thức'],['⌫','bs','Xóa một ký tự'],['%','%','Phần trăm'],['÷','÷','Chia'],
+ ['7'],['8'],['9'],['×','×','Nhân'],['4'],['5'],['6'],['−','−','Trừ'],['1'],['2'],['3'],['+','+','Cộng'],
+ ['±','neg','Đổi dấu'],['0'],[',',',','Dấu thập phân'],['=','eq','Bằng'],
+];
 const CAT=[
  ['Giải tích, dùng biến x',[['∫(','∫ tích phân','f(x); a; b'],['d⁄dx(','d/dx đạo hàm','f(x); a'],['Σ(','Σ tổng','f(x); a; b'],['Π(','Π tích','f(x); a; b']],1],
  ['Hyperbolic',['sinh(','cosh(','tanh(','sinh⁻¹(','cosh⁻¹(','tanh⁻¹('].map(k=>[k,k.slice(0,-1)])],
@@ -67,8 +72,8 @@ function render(){
   $('ang').textContent=$('st-ang').textContent=['DEG','RAD','GRA'][S.ang];
   $('st-s').className=layer===1?'on':'';$('st-a').className=layer===2?'on':'';$('st-h').className=hyp?'on':'';
   $('st-m').textContent=S.M?'M='+show(S.M,8):'';$('st-f').textContent=x;
-  $('half').setAttribute('aria-pressed',!!S.pref);$('undo').disabled=!undo.length;
-  $('app').classList.toggle('sci',S.sci);$('sci').hidden=!S.sci;$('simple').hidden=S.sci;paint();drawKeys();
+  $('mode').textContent=S.sci?'Đơn giản':'Đầy đủ';$('ang').hidden=!S.sci;$('undo').disabled=!undo.length;
+  $('app').classList.toggle('sci',S.sci);$('sci').hidden=!S.sci;$('num').hidden=!S.sci;$('simple').hidden=S.sci;paint();drawKeys();
   cur();save();
 }
 // Màu máy và kiểu phím; bản Android còn đổi màu thanh trạng thái theo
@@ -258,7 +263,7 @@ window.appBack=()=>{
   else if($('his').classList.contains('open'))his(false);else return false;
   return true;
 };
-$('half').onclick=()=>{S.pref=S.pref?0:1;S.f=0;if(S.pref&&S.done&&!S.sol&&/số|xác/.test(forms(S.v)[1]?.[0]||''))S.f=1;flash(S.pref?'Ưu tiên phân số, căn':'Ưu tiên số thập phân');render()};
+$('mode').onclick=()=>{S.sci=!S.sci;layer=0;hyp=false;sheet('');his(false);tick();render()};
 $('ang').onclick=()=>{S.ang=(S.ang+1)%3;S.done=false;S.sol=null;err='';render()};
 $('undo').onclick=revert;$('copy').onclick=()=>copy();
 async function copy(){
@@ -301,7 +306,7 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();
   if(k==='del'){if(S.done)return;const i=raw(ex.selectionEnd);if(ex.selectionStart===ex.selectionEnd){if(i>=S.s.length)return;const f=S.s.slice(i).match(FF);S.c=i+(f?f[0].length:1);caret()}k='bs'}
   press(k);
-  const b=[...document.querySelectorAll('.k button')].find(b=>b.dataset.k===k);
+  const b=[...document.querySelectorAll('.k:not([hidden]) button')].find(b=>b.dataset.k===k);
   if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),110)}
 });
 ex.addEventListener('beforeinput',e=>{if(e.data==='.'){e.preventDefault();press(',')}});
