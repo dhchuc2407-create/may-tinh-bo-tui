@@ -12,11 +12,13 @@ android {
         applicationId "com.huychuc.maytinh"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "1.3"
+        versionCode 2
+        versionName "1.4"
     }
     // Dùng chung mã web, không chép thành hai bản
     sourceSets.main.assets.srcDirs = ["../../web"]
+    // Biểu tượng PNG chỉ dành cho bản web
+    androidResources { ignoreAssetsPattern "!*.png:!*.webmanifest" }
     signingConfigs {
         release {
             if (keyFile.exists()) {

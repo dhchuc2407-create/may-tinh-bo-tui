@@ -19,6 +19,7 @@ Máy tính khoa học tiếng Việt chạy trên web và Android, giao diện k
 | `web/tools.js` | 12 chế độ |
 | `web/app.js`, `web/index.html` | Giao diện |
 | `android/` | Ứng dụng Android (WebView, không cần quyền Internet), lấy thẳng mã từ `web/` |
+| `design/` | Vẽ logo và xuất các cỡ biểu tượng |
 | `tests/` | Kiểm tra bộ tính |
 
 ## Chạy trên web

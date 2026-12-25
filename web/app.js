@@ -76,7 +76,9 @@ let pt='';
 function paint(){
   const k=S.skin+S.style;if(k===pt)return;pt=k;
   const d=document.documentElement;d.dataset.skin=S.skin;d.dataset.style=S.style;
-  try{const c=getComputedStyle(d);window.AndroidApp?.setBars(c.getPropertyValue(S.style==='kinh'?'--w0':'--bg').trim(),c.colorScheme==='light')}catch{}
+  const c=getComputedStyle(d),bar=c.getPropertyValue(S.style==='kinh'?'--w0':'--bg').trim();
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',bar);
+  try{window.AndroidApp?.setBars(bar,c.colorScheme==='light')}catch{}
 }
 function drawHis(){
   $('none').hidden=!!S.H.length;$('hc').hidden=!S.H.length;

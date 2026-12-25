@@ -3,6 +3,14 @@
 <title>Máy tính bỏ túi</title>
 <meta name="description" content="Máy tính khoa học tiếng Việt, 12 chế độ, giao diện kính lỏng. Designed by Huy Chức.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#10141f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Máy tính">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Mỗi bộ màu: thân máy, phím hàm, phím số, phím phép tính, LCD, SHIFT, ALPHA */
@@ -119,7 +127,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 #info{border:0;border-radius:28px;padding:26px 24px 20px;width:min(330px,calc(100vw - 40px));background:var(--bg);color:var(--ink);text-align:center;box-shadow:inset 0 0 0 1px var(--rim),0 24px 60px #0008}
 #info::backdrop{background:#0007}#info h2{font-size:21px}#info p{margin:8px 0 0;font-size:14px;color:var(--soft)}#info .by{font-size:18px;font-weight:600;color:var(--ink)}
 #info button{margin-top:18px;width:100%;min-height:46px;border-radius:23px;background:var(--al);color:var(--bg);font-weight:600}
-.logo{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:64px;height:64px;margin:0 auto 12px;padding:11px;border-radius:18px;background:var(--k1);box-shadow:inset 0 1px 1px #fff8,0 6px 16px #0005}.logo u{border-radius:6px;background:var(--k2)}.logo u:nth-child(2){background:var(--sh)}.logo u:nth-child(3){background:var(--al)}.logo u:nth-child(4){background:var(--k3)}
+.logo{display:block;margin:0 auto 12px;border-radius:20px;box-shadow:0 8px 22px #0006}
 /* Kính lỏng: nền màu loang tĩnh, phím trong suốt có viền sáng. Chỉ các lớp lớn mới làm mờ nền để máy yếu vẫn mượt */
 [data-style=kinh]{--w0:#10141f;--w1:#2f6fb5;--w2:#7447b8;--w3:#137f86;--g:#fff;--lcdt:var(--ink)}
 [data-style=kinh][data-skin=bac]{--w0:#dfe5ec;--w1:#a9cdf2;--w2:#d9c3ef;--w3:#bfe5dc}
@@ -178,10 +186,10 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 <aside id="his" aria-label="Lịch sử"><div><h2>Lịch sử</h2><span><button id="hc">Xóa hết</button><button id="hx">Đóng</button></span></div><p id="none">Chưa có phép tính nào. Bấm = để lưu kết quả vào đây.</p><ol id="list"></ol></aside>
 </div>
 <dialog id="info" aria-labelledby="in-t">
-<span class="logo" aria-hidden="true"><u></u><u></u><u></u><u></u></span>
+<img class="logo" src="icons/logo.svg" width="84" height="84" alt="">
 <h2 id="in-t">Máy tính bỏ túi</h2>
 <p class="by">Designed by Huy Chức</p>
-<p>Phiên bản 1.3. Máy tính khoa học với 12 chế độ. Dữ liệu chỉ lưu trên máy của bạn.</p>
+<p>Phiên bản 1.4. Máy tính khoa học với 12 chế độ. Dữ liệu chỉ lưu trên máy của bạn.</p>
 <button autofocus>Đóng</button>
 </dialog>
 <div id="tool" hidden><div class="hd"><button id="tback">Quay lại</button><h1 id="tname"></h1><button id="treset">Đặt lại</button></div><div id="body"><div id="form"></div><div id="res" aria-live="polite"></div></div><div id="pad"></div></div>
