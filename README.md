@@ -23,7 +23,7 @@ Máy tính khoa học tiếng Việt chạy trên web và Android, giao diện k
 
 ## Chạy trên web
 
-Mở `web/index.html` bằng trình duyệt.
+Mở <https://dhchuc2407-create.github.io/may-tinh-bo-tui/>, hoặc mở `web/index.html` trên máy. Trang `index.html` ở thư mục gốc chỉ chuyển tiếp vào `web/` cho GitHub Pages.
 
 ## Kiểm tra
 
