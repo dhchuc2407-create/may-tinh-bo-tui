@@ -1,0 +1,38 @@
+plugins { id "com.android.application" }
+
+// Khóa ký để ngoài kho mã: tạo android/keystore.properties (xem README)
+def keyFile = rootProject.file("keystore.properties")
+def key = new Properties()
+if (keyFile.exists()) keyFile.withInputStream { key.load(it) }
+
+android {
+    namespace "com.huychuc.maytinh"
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.huychuc.maytinh"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.3"
+    }
+    // Dùng chung mã web, không chép thành hai bản
+    sourceSets.main.assets.srcDirs = ["../../web"]
+    signingConfigs {
+        release {
+            if (keyFile.exists()) {
+                storeFile rootProject.file(key.storeFile)
+                storePassword key.storePassword
+                keyAlias key.keyAlias
+                keyPassword key.keyPassword
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            if (keyFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
